@@ -1,0 +1,20 @@
+# One isolate per run. Set mode to "illumina" or "hybrid".
+mode: hybrid
+sample: isolate_01
+
+reads:
+  short_r1: data/isolate_01_R1.fastq.gz
+  short_r2: data/isolate_01_R2.fastq.gz
+  long: data/isolate_01_nanopore.fastq.gz
+reference: data/reference.fasta
+
+genome_size: 40m
+threads: 16
+memory_gb: 64
+
+# Repeated Pilon stops when the number of reported edits no longer decreases,
+# or when this maximum is reached. The final FASTA is the round with the fewest
+# lines in its .changes file.
+pilon:
+  max_rounds: 10
+  java_memory_gb: 32
